@@ -71,8 +71,14 @@ OutputDir=Output
 OutputBaseFilename=ClearIconCache_Setup_{#MyAppVersion}
 SetupIconFile={#MyRootDir}\ClearIconCache.ico
 WizardStyle=modern
+; BuildManager's "Fast setup (no compression)" passes /DFastSetup: the setup
+; compiles much quicker (but is bigger). Any other build is fully compressed.
+#ifdef FastSetup
+Compression=none
+#else
 Compression=lzma2/ultra64
 SolidCompression=yes
+#endif
 
 UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
