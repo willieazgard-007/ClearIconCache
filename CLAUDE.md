@@ -12,3 +12,19 @@
 - When writing .dfm by hand, keep the IDE's own format: colours as clXxx or
   decimal numbers (never $hex), the file's existing encoding and CRLF.
 - If a rule here would make something impossible, ask me first.
+
+## Grids: sorting
+- Every grid that shows a list of records can be sorted: a click on a column
+  header sorts, a second click turns the order around. On a TFlexiGrid set
+  SortOnHeaderClick = True in the .dfm; other grids use their own sorting.
+- Row selection (goRowSelect) stays on, sorting works with it. The selected
+  record must stay selected after a sort. With several rows selected
+  (goRangeSelect) never let the selection end up on other records.
+- After a sort, row N is no longer item N of the list behind the grid. Never
+  use Row - 1 as an index: keep the index or object in Objects[0,Row], or
+  find the record by its key. If the list order matters (play order), sort
+  that list too.
+- OnDblClick also fires on the header: leave it when MouseCoord(...).Y < 1.
+- When the grid is filled again, keep the sort order or call ClearSort.
+- No sorting only where the row order has a meaning (grouped rows, totals,
+  steps in a fixed order). Say so in a comment or in the answer.
