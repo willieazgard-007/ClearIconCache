@@ -45,6 +45,12 @@ for /f "delims=" %%D in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy
 >> "%MSGFILE%" echo.
 git status --short >> "%MSGFILE%"
 git add -A || goto :error
+rem only line endings changed: once staged there is nothing left to commit
+git diff --cached --quiet && (
+  del /q "%MSGFILE%" 2>nul
+  echo Only line endings changed: nothing to commit.
+  goto :nochanges
+)
 git commit -q -F "%MSGFILE%" || goto :error
 del /q "%MSGFILE%" 2>nul
 echo.
