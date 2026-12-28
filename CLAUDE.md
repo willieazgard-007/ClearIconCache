@@ -13,6 +13,16 @@
   decimal numbers (never $hex), the file's existing encoding and CRLF.
 - If a rule here would make something impossible, ask me first.
 
+## Progress bars
+- Every progress bar looks like the one in Flexi Audio Player: slim (8 pixels),
+  round ends, blue (13924352) on a light blue track, and it glides. Never the
+  standard Windows or theme bar.
+- In the .dfm it stays a normal TProgressBar. The look comes from a unit with
+  its own TProgressBar class (UnitProgress in Flexi Audio Player, uProgress in
+  BuildManager, uZPProgress in Zero Point Sales), listed after Vcl.ComCtrls in
+  the uses of the form.
+- Call FinishGlide after a big step, so that the bar reaches its position.
+
 ## Grids: sorting
 - Every grid that shows a list of records can be sorted: a click on a column
   header sorts, a second click turns the order around. On a TFlexiGrid set
