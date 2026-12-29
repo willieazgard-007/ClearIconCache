@@ -21,6 +21,8 @@ It installs in `Program Files (x86)\Clear Icon Cache` with a Start menu shortcut
 
 If another program keeps a cache file open, Full rebuild skips that file and names the program in the log. Close it and run Full rebuild again, or restart the computer.
 
+**About...** shows the version and the open source licence.
+
 The tool runs as the normal user: no administrator rights are needed, and only your own cache files are touched.
 
 Based on the methods in [Refresh icon cache without rebooting](https://superuser.com/questions/499078/refresh-icon-cache-without-rebooting) (Super User).

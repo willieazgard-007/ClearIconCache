@@ -27,12 +27,14 @@ type
     chkThumbnails: TCheckBox;
     memLog: TMemo;
     btnClose: TButton;
+    btnAbout: TButton;
     pnlStatus: TPanel;
     procedure FormCreate(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure btnQuickClick(Sender: TObject);
     procedure btnFullClick(Sender: TObject);
     procedure btnCloseClick(Sender: TObject);
+    procedure btnAboutClick(Sender: TObject);
   private
     FBusy: Boolean;
     procedure Log(const AText: string);
@@ -48,7 +50,8 @@ implementation
 {$R *.dfm}
 
 uses
-  uIconCache;
+  uIconCache,
+  uAbout;
 
 const
   C_COLOR_OK = $00C8F0C8;      // light green
@@ -110,6 +113,7 @@ begin
   btnFull.Enabled := not ABusy;
   chkThumbnails.Enabled := not ABusy;
   btnClose.Enabled := not ABusy;
+  btnAbout.Enabled := not ABusy;
   if ABusy then
     Screen.Cursor := crHourGlass
   else
@@ -186,6 +190,11 @@ end;
 procedure TfrmMain.btnCloseClick(Sender: TObject);
 begin
   Close;
+end;
+
+procedure TfrmMain.btnAboutClick(Sender: TObject);
+begin
+  ShowAbout(Self,AppVersion);
 end;
 
 end.

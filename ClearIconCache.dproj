@@ -1,4 +1,4 @@
-<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <ProjectGuid>{0A528DE9-D2D0-438C-BB35-34245F4D1F47}</ProjectGuid>
         <ProjectVersion>14.4</ProjectVersion>
@@ -84,6 +84,14 @@
         <DCCReference Include="uIconCache.pas"/>
         <DCCReference Include="uMain.pas">
             <Form>frmMain</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="uAbout.pas">
+            <Form>frmAbout</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="uLicence.pas">
+            <Form>frmLicence</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <RcCompile Include="Resources.rc">

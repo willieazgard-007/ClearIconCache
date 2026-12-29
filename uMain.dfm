@@ -105,6 +105,15 @@ object frmMain: TfrmMain
     Caption = '  Ready.'
     Color = cl3DLight
     ParentBackground = False
+    TabOrder = 6
+  end
+  object btnAbout: TButton
+    Left = 12
+    Top = 372
+    Width = 100
+    Height = 30
+    Caption = 'About...'
     TabOrder = 5
+    OnClick = btnAboutClick
   end
 end

@@ -7,7 +7,9 @@ program ClearIconCache;
 uses
   Vcl.Forms,
   uIconCache in 'uIconCache.pas',
-  uMain in 'uMain.pas' {frmMain};
+  uMain in 'uMain.pas' {frmMain},
+  uAbout in 'uAbout.pas' {frmAbout},
+  uLicence in 'uLicence.pas' {frmLicence};
 
 {$R *.res}
 {$R 'Resources.res' 'Resources.rc'}
