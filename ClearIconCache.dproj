@@ -43,6 +43,7 @@
     <PropertyGroup Condition="'$(Base)'!=''">
         <Icon_MainIcon>ClearIconCache.ico</Icon_MainIcon>
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;$(DCC_Namespace)</DCC_Namespace>
+        <DCC_UnitSearchPath>..\..\Components\FlexiComponents\FlexiButton;..\..\Components\FlexiComponents\FlexiFrame;..\..\Components\FlexiComponents\FlexiMemo;..\..\Components\FlexiComponents\FlexiPanel;..\..\Components\FlexiComponents\FlexiSpell;..\..\Components\FlexiComponents\FlexiTray;..\..\Components\FlexiComponents\FlexiTitleBar;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <DCC_DcuOutput>.\DCU\$(Platform)</DCC_DcuOutput>
         <DCC_ExeOutput>.\</DCC_ExeOutput>
         <DCC_E>false</DCC_E>
@@ -57,11 +58,11 @@
         <VerInfo_MajorVer>1</VerInfo_MajorVer>
         <VerInfo_MinorVer>2</VerInfo_MinorVer>
         <VerInfo_Release>0</VerInfo_Release>
-        <VerInfo_Build>0</VerInfo_Build>
+        <VerInfo_Build>1</VerInfo_Build>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
         <!-- the manifest (asInvoker + themes) comes from Resources.rc, so none is added here -->
         <Manifest_File>None</Manifest_File>
-        <VerInfo_Keys>CompanyName=Zero Point Technologies;FileDescription=Clear Icon Cache;FileVersion=1.2.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=ClearIconCache.exe;ProductName=Clear Icon Cache;ProductVersion=1.2.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=Zero Point Technologies;FileDescription=Clear Icon Cache;FileVersion=1.2.0.1;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=ClearIconCache.exe;ProductName=Clear Icon Cache;ProductVersion=1.2.0.1;Comments=</VerInfo_Keys>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1)'!=''">
         <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
@@ -86,14 +87,21 @@
             <Form>frmMain</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uAbout.pas">
-            <Form>frmAbout</Form>
+        <DCCReference Include="..\..\Components\FlexiComponents\FlexiAbout\FlexiAboutTools.pas"/>
+        <DCCReference Include="..\..\Components\FlexiComponents\FlexiAbout\FlexiLicenceForm.pas">
+            <Form>FormFlexiLicence</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uLicence.pas">
-            <Form>frmLicence</Form>
+        <DCCReference Include="..\..\Components\FlexiComponents\FlexiAbout\FlexiAboutFrame.pas">
+            <Form>FrameFlexiAbout</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TFrame</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Components\FlexiComponents\FlexiAbout\FlexiAboutForm.pas">
+            <Form>FormFlexiAbout</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="UnitAboutText.pas"/>
         <RcCompile Include="Resources.rc">
             <Form>Resources.res</Form>
         </RcCompile>

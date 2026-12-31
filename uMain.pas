@@ -51,7 +51,7 @@ implementation
 
 uses
   uIconCache,
-  uAbout;
+  FlexiAboutForm;
 
 const
   C_COLOR_OK = $00C8F0C8;      // light green
@@ -194,7 +194,7 @@ end;
 
 procedure TfrmMain.btnAboutClick(Sender: TObject);
 begin
-  ShowAbout(Self,AppVersion);
+  ShowAbout(Self);
 end;
 
 end.

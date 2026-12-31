@@ -8,8 +8,11 @@ uses
   Vcl.Forms,
   uIconCache in 'uIconCache.pas',
   uMain in 'uMain.pas' {frmMain},
-  uAbout in 'uAbout.pas' {frmAbout},
-  uLicence in 'uLicence.pas' {frmLicence};
+  FlexiAboutTools in '..\..\Components\FlexiComponents\FlexiAbout\FlexiAboutTools.pas',
+  FlexiLicenceForm in '..\..\Components\FlexiComponents\FlexiAbout\FlexiLicenceForm.pas' {FormFlexiLicence},
+  FlexiAboutFrame in '..\..\Components\FlexiComponents\FlexiAbout\FlexiAboutFrame.pas' {FrameFlexiAbout: TFrame},
+  FlexiAboutForm in '..\..\Components\FlexiComponents\FlexiAbout\FlexiAboutForm.pas' {FormFlexiAbout},
+  UnitAboutText in 'UnitAboutText.pas';
 
 {$R *.res}
 {$R 'Resources.res' 'Resources.rc'}

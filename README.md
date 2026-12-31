@@ -29,7 +29,9 @@ Based on the methods in [Refresh icon cache without rebooting](https://superuser
 
 ## Building from source
 
-Delphi XE3 (RAD Studio 10.0), VCL, Win32. No third-party components.
+Delphi XE3 (RAD Studio 10.0), VCL, Win32. The About and licence windows use FlexiComponents, the component library of Zero Point Technologies, in `..\..\Components\FlexiComponents`.
+
+**FlexiComponents is private and is not part of this repository**, so the program cannot be compiled from this source alone. To get the components you need the explicit permission of Zero Point Technologies: please ask first, by opening an [issue](../../issues). To just use the program, download the installer from the [Releases](../../releases/latest) page.
 
 - `_BuildSetup.bat` builds `ClearIconCache.exe` and the installer (Inno Setup 6) into `Setup\Output`.
 - Options: `nobuild` (setup only), `nosetup` (program only), `nowait`.
