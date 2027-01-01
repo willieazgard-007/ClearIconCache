@@ -26,14 +26,16 @@
 #define MyAppPublisher CompanyName
 #define MyAppExeName   "ClearIconCache.exe"
 
-; The project folder is the parent of this script's folder; the EXE is built there
+; The project folder is the parent of this script's folder; BuildManager, Delphi and
+; _BuildSetup.bat all build the EXE in EXE\Win32 of it
 #define MyRootDir      ExtractFileDir(RemoveBackslash(SourcePath))
+#define MyExeDir       MyRootDir + "\EXE\Win32"
 
-#if !FileExists(MyRootDir + "\" + MyAppExeName)
+#if !FileExists(MyExeDir + "\" + MyAppExeName)
   #error ClearIconCache.exe was not found - build the program first (_BuildSetup.bat).
 #endif
 
-#define MyAppVersion   GetVersionNumbersString(MyRootDir + "\" + MyAppExeName)
+#define MyAppVersion   GetVersionNumbersString(MyExeDir + "\" + MyAppExeName)
 
 #if MyAppVersion == ""
   #error ClearIconCache.exe has no version information - enable it in Project Options > Version Info.
@@ -91,7 +93,7 @@ RestartApplications=no
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#MyRootDir}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyExeDir}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MyRootDir}\LICENSE"; DestDir: "{app}"; DestName: "LICENCE.txt"; Flags: ignoreversion
 
 [Icons]

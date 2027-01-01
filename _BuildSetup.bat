@@ -4,7 +4,7 @@ rem   _BuildSetup.bat           program + setup
 rem   _BuildSetup.bat nobuild   setup only (program already built)
 rem   _BuildSetup.bat nosetup   program only (no setup)
 rem   ... nowait                close at once (no countdown, for scripts)
-rem The program is built into this folder (ClearIconCache.exe); the setup goes
+rem The program is built into EXE\Win32 (ClearIconCache.exe); the setup goes
 rem to Setup\Output\ClearIconCache_Setup_<version>.exe.
 rem At the end a countdown closes the window; press any key to keep it open.
 setlocal
@@ -26,10 +26,12 @@ rem ---------------------------------------------------------------------------
 rem the program
 rem ---------------------------------------------------------------------------
 rem only the copy started from this folder, never the installed program
-powershell -NoProfile -Command "Get-Process ClearIconCache -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq '%~dp0ClearIconCache.exe' } | Stop-Process -Force"
+powershell -NoProfile -Command "Get-Process ClearIconCache -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq '%~dp0EXE\Win32\ClearIconCache.exe' } | Stop-Process -Force"
 call "%BDS%\bin\rsvars.bat"
+if not exist "EXE\Win32" mkdir "EXE\Win32"
+if not exist "DCU\Win32" mkdir "DCU\Win32"
 msbuild ClearIconCache.dproj /t:Build /p:Config=Release /p:Platform=Win32 /p:DCC_BuildAllUnits=true /nologo /v:minimal || goto :error
-echo Built ClearIconCache.exe
+echo Built EXE\Win32\ClearIconCache.exe
 if defined NOSETUP (
   set "EXIT_CODE=0"
   goto :finish

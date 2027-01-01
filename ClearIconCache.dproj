@@ -45,7 +45,7 @@
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;$(DCC_Namespace)</DCC_Namespace>
         <DCC_UnitSearchPath>..\..\Components\FlexiComponents\FlexiButton;..\..\Components\FlexiComponents\FlexiFrame;..\..\Components\FlexiComponents\FlexiMemo;..\..\Components\FlexiComponents\FlexiPanel;..\..\Components\FlexiComponents\FlexiSpell;..\..\Components\FlexiComponents\FlexiTray;..\..\Components\FlexiComponents\FlexiTitleBar;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <DCC_DcuOutput>.\DCU\$(Platform)</DCC_DcuOutput>
-        <DCC_ExeOutput>.\</DCC_ExeOutput>
+        <DCC_ExeOutput>.\EXE\$(Platform)</DCC_ExeOutput>
         <DCC_E>false</DCC_E>
         <DCC_N>false</DCC_N>
         <DCC_S>false</DCC_S>
